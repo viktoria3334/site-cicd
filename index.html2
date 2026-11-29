@@ -1,0 +1,931 @@
+<<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Большая мама — Большое мороженое</title>
+    <style>
+        /* ============ БАЗА ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FFF8F0;
+            --milk: #FFFDF7;
+            --pink: #E8476A;
+            --pink-light: #FFD9E2;
+            --pink-dark: #C42E4F;
+            --caramel: #F4A261;
+            --yellow: #F9E076;
+            --mint: #A8E6CF;
+            --blue: #B8E0F0;
+            --text: #3D2C2E;
+            --text-light: #6B5B5D;
+            --shadow: 0 8px 30px rgba(61, 44, 46, 0.08);
+            --radius: 24px;
+            --radius-sm: 16px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============ ШАПКА ============ */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 248, 240, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--pink-light);
+            padding: 12px 0;
+        }
+
+        .header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--pink);
+            letter-spacing: -0.5px;
+        }
+
+        .logo__icon {
+            width: 48px;
+            height: 48px;
+            background: var(--pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: all 0.25s;
+            white-space: nowrap;
+        }
+
+        .nav a:hover,
+        .nav a:focus-visible {
+            background: var(--pink-light);
+            color: var(--pink-dark);
+            outline: none;
+        }
+
+        /* ============ ГЕРОЙ ============ */
+        .hero {
+            padding: 60px 0 80px;
+            background: linear-gradient(160deg, var(--cream) 0%, var(--pink-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(232, 71, 106, 0.12), transparent 70%);
+            top: -150px;
+            right: -150px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero__inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero__content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .hero__badge {
+            display: inline-block;
+            background: var(--pink);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+
+        .hero__title {
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--text);
+            letter-spacing: -1.5px;
+        }
+
+        .hero__title span {
+            color: var(--pink);
+        }
+
+        .hero__subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-light);
+            max-width: 480px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s;
+            min-height: 56px;
+            text-align: center;
+        }
+
+        .btn--primary {
+            background: var(--pink);
+            color: white;
+            box-shadow: 0 6px 20px rgba(232, 71, 106, 0.35);
+        }
+
+        .btn--primary:hover,
+        .btn--primary:focus-visible {
+            background: var(--pink-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(232, 71, 106, 0.45);
+            outline: none;
+        }
+
+        .btn--outline {
+            background: transparent;
+            color: var(--pink);
+            border: 2px solid var(--pink);
+        }
+
+        .btn--outline:hover,
+        .btn--outline:focus-visible {
+            background: var(--pink);
+            color: white;
+            transform: translateY(-3px);
+            outline: none;
+        }
+
+        .hero__image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero__image img {
+            border-radius: 50% 40% 50% 40%;
+            box-shadow: var(--shadow);
+            max-width: 420px;
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border: 6px solid white;
+        }
+
+        /* ============ СЕКЦИИ ОБЩЕЕ ============ */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section__title {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+            color: var(--text);
+        }
+
+        .section__subtitle {
+            text-align: center;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 48px;
+            font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+        }
+
+        .section--alt {
+            background: var(--milk);
+        }
+
+        /* ============ КАТАЛОГ ============ */
+        .catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(61, 44, 46, 0.14);
+        }
+
+        .card__img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+        }
+
+        .card__body {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .card__tag {
+            display: inline-block;
+            background: var(--yellow);
+            color: var(--text);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: fit-content;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card__title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .card__desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            flex: 1;
+        }
+
+        .card__feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--pink);
+            padding-top: 8px;
+            border-top: 1px dashed var(--pink-light);
+        }
+
+        .card__feature::before {
+            content: '✨';
+        }
+
+        /* ============ СОСТАВ ============ */
+        .ingredients {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+        }
+
+        .ingredient {
+            text-align: center;
+            padding: 32px 20px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .ingredient:hover {
+            transform: translateY(-5px);
+        }
+
+        .ingredient__img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 4px solid var(--pink-light);
+        }
+
+        .ingredient__name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .ingredient__desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .ingredients__note {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-style: italic;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ============ СЕМЬЯ ============ */
+        .family {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .family__item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            aspect-ratio: 1;
+        }
+
+        .family__item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .family__item:hover img {
+            transform: scale(1.05);
+        }
+
+        .family__caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(61, 44, 46, 0.8));
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* ============ КОНТАКТЫ ============ */
+        .contacts {
+            background: linear-gradient(160deg, var(--pink) 0%, var(--pink-dark) 100%);
+            color: white;
+            padding: 100px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contacts::before {
+            content: '🍦';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.06;
+            top: -60px;
+            right: -60px;
+            pointer-events: none;
+        }
+
+        .contacts__title {
+            font-size: clamp(2.4rem, 7vw, 5rem);
+            font-weight: 900;
+            text-align: center;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+        }
+
+        .contacts__text {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 48px;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            opacity: 0.92;
+        }
+
+        .contacts__grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .contacts__images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .contacts__images img {
+            border-radius: var(--radius-sm);
+            aspect-ratio: 1;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .contacts__info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 18px 24px;
+            border-radius: var(--radius-sm);
+            backdrop-filter: blur(6px);
+            transition: background 0.25s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-item__icon {
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item__label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-item__value {
+            font-size: 1.05rem;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        .contact-item__value a {
+            color: white;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .contact-item__value a:hover {
+            opacity: 0.85;
+        }
+
+        .contacts .btn--light {
+            background: white;
+            color: var(--pink);
+            font-weight: 800;
+            width: fit-content;
+            margin-top: 8px;
+        }
+
+        .contacts .btn--light:hover {
+            background: var(--yellow);
+            color: var(--text);
+            transform: translateY(-3px);
+        }
+
+        /* ============ ФУТЕР ============ */
+        .footer {
+            background: var(--text);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 32px 24px;
+            font-size: 0.85rem;
+        }
+
+        .footer strong {
+            color: white;
+        }
+
+        /* ============ АДАПТИВ ============ */
+        @media (max-width: 900px) {
+            .hero__inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero__content {
+                align-items: center;
+            }
+
+            .hero__subtitle {
+                margin: 0 auto;
+            }
+
+            .hero__image img {
+                max-width: 320px;
+            }
+
+            .contacts__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contacts__info {
+                align-items: center;
+                text-align: center;
+            }
+
+            .contacts .btn--light {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header__inner {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav {
+                justify-content: center;
+            }
+
+            .nav a {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+
+            .section {
+                padding: 56px 0;
+            }
+
+            .hero {
+                padding: 40px 0 56px;
+            }
+
+            .contacts {
+                padding: 72px 0 48px;
+            }
+
+            .contact-item {
+                padding: 14px 18px;
+            }
+
+            .contacts__images {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .btn {
+                padding: 14px 24px;
+                font-size: 0.95rem;
+            }
+        }
+
+        /* ============ ДОСТУПНОСТЬ ============ */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--pink);
+            outline-offset: 3px;
+        }
+
+        .contacts :focus-visible {
+            outline-color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ ШАПКА ============ -->
+    <header class="header">
+        <div class="container header__inner">
+            <a href="#" class="logo" aria-label="Большая мама — на главную">
+                <span class="logo__icon" aria-hidden="true">🍦</span>
+                Большая мама
+            </a>
+            <nav class="nav" aria-label="Основная навигация">
+                <a href="#catalog">Вкусы</a>
+                <a href="#ingredients">Состав</a>
+                <a href="#family">Атмосфера</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============ ГЕРОЙ ============ -->
+    <section class="hero">
+        <div class="container hero__inner">
+            <div class="hero__content">
+                <span class="hero__badge">Семейное мороженое</span>
+                <h1 class="hero__title">
+                    Большая любовь.<br>
+                    <span>Большое мороженое.</span>
+                </h1>
+                <p class="hero__subtitle">
+                    Яркие вкусы, нежная текстура и маленькие радости,
+                    которыми хочется делиться.
+                </p>
+                <a href="#catalog" class="btn btn--primary">Выбрать вкус →</a>
+            </div>
+            <div class="hero__image">
+                <img
+                    src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&q=80"
+                    alt="Аппетитное мороженое в рожке"
+                    width="420" height="420"
+                    loading="eager"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ КАТАЛОГ ============ -->
+    <section class="section" id="catalog">
+        <div class="container">
+            <h2 class="section__title">Наши вкусы</h2>
+            <p class="section__subtitle">
+                Каждый найдёт своё любимое лакомство — от классического пломбира до яркого фруктового льда.
+            </p>
+
+            <div class="catalog">
+                <!-- Карточка 1 -->
+                <article class="card">
+                    <img class="card__img"
+                         src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=600&q=80"
+                         alt="Пломбир «Обнимашка»" loading="lazy">
+                    <div class="card__body">
+                        <span class="card__tag">Пломбир</span>
+                        <h3 class="card__title">«Обнимашка»</h3>
+                        <p class="card__desc">Нежный сливочный вкус для уютных моментов с близкими.</p>
+                        <span class="card__feature">Бархатистая текстура</span>
+                    </div>
+                </article>
+
+                <!-- Карточка 2 -->
+                <article class="card">
+                    <img class="card__img"
+                         src="https://images.unsplash.com/photo-1629385701021-fcd568a743e8?w=600&q=80"
+                         alt="Эскимо «Шоко-бум»" loading="lazy">
+                    <div class="card__body">
+                        <span class="card__tag">Эскимо</span>
+                        <h3 class="card__title">«Шоко-бум»</h3>
+                        <p class="card__desc">Насыщенное шоколадное настроение в хрустящей глазури.</p>
+                        <span class="card__feature">Двойной шоколад</span>
+                    </div>
+                </article>
+
+                <!-- Карточка 3 -->
+                <article class="card">
+                    <img class="card__img"
+                         src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&q=80"
+                         alt="Фруктовый лёд «Бум-ягода»" loading="lazy">
+                    <div class="card__body">
+                        <span class="card__tag">Фруктовый лёд</span>
+                        <h3 class="card__title">«Бум-ягода»</h3>
+                        <p class="card__desc">Яркий фруктовый характер и освежающий вкус лета.</p>
+                        <span class="card__feature">Сочные ягоды</span>
+                    </div>
+                </article>
+
+                <!-- Карточка 4 -->
+                <article class="card">
+                    <img class="card__img"
+                         src="https://images.unsplash.com/photo-1557142046-c704a3adf364?w=600&q=80"
+                         alt="Рожок «Вау-вафля»" loading="lazy">
+                    <div class="card__body">
+                        <span class="card__tag">Рожок</span>
+                        <h3 class="card__title">«Вау-вафля»</h3>
+                        <p class="card__desc">Сочетание нежного мороженого и хрустящей вафли.</p>
+                        <span class="card__feature">Хрустящий рожок</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ СОСТАВ ============ -->
+    <section class="section section--alt" id="ingredients">
+        <div class="container">
+            <h2 class="section__title">Вкус начинается с простых ингредиентов</h2>
+            <p class="section__subtitle">
+                Предварительная концепция рецептуры сливочного мороженого — четыре знакомых ингредиента.
+            </p>
+
+            <div class="ingredients">
+                <div class="ingredient">
+                    <img class="ingredient__img"
+                         src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&q=80"
+                         alt="Молоко" loading="lazy">
+                    <h3 class="ingredient__name">Молоко</h3>
+                    <p class="ingredient__desc">Молочная основа, формирующая знакомый сливочный вкус.</p>
+                </div>
+
+                <div class="ingredient">
+                    <img class="ingredient__img"
+                         src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=400&q=80"
+                         alt="Сливки" loading="lazy">
+                    <h3 class="ingredient__name">Сливки</h3>
+                    <p class="ingredient__desc">Придают насыщенность и помогают создать нежную текстуру.</p>
+                </div>
+
+                <div class="ingredient">
+                    <img class="ingredient__img"
+                         src="https://images.unsplash.com/photo-1587735243615-c03f25aaff15?w=400&q=80"
+                         alt="Сахар" loading="lazy">
+                    <h3 class="ingredient__name">Сахар</h3>
+                    <p class="ingredient__desc">Балансирует вкус и обеспечивает сладость.</p>
+                </div>
+
+                <div class="ingredient">
+                    <img class="ingredient__img"
+                         src="https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?w=400&q=80"
+                         alt="Ваниль" loading="lazy">
+                    <h3 class="ingredient__name">Ваниль</h3>
+                    <p class="ingredient__desc">Добавляет узнаваемый аромат классического ванильного мороженого.</p>
+                </div>
+            </div>
+
+            <p class="ingredients__note">
+                Указанный состав является концепцией для макета. Фактический состав может отличаться у разных видов мороженого.
+            </p>
+        </div>
+    </section>
+
+    <!-- ============ СЕМЬЯ ============ -->
+    <section class="section" id="family">
+        <div class="container">
+            <h2 class="section__title">Моменты, которые хочется разделить</h2>
+            <p class="section__subtitle">
+                Большая любовь начинается с маленьких радостей — за одним столом, на прогулке или на пикнике.
+            </p>
+
+            <div class="family">
+                <div class="family__item">
+                    <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600&q=80"
+                         alt="Семья ест мороженое на прогулке" loading="lazy">
+                    <span class="family__caption">Семейные прогулки</span>
+                </div>
+                <div class="family__item">
+                    <img src="https://images.unsplash.com/photo-1549395156-e0c1fe6fc7a5?w=600&q=80"
+                         alt="Друзья делятся мороженым" loading="lazy">
+                    <span class="family__caption">Встречи с друзьями</span>
+                </div>
+                <div class="family__item">
+                    <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e?w=600&q=80"
+                         alt="Девушка наслаждается мороженым" loading="lazy">
+                    <span class="family__caption">Солнечные дни</span>
+                </div>
+                <div class="family__item">
+                    <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80"
+                         alt="Мороженое на пикнике" loading="lazy">
+                    <span class="family__caption">Пикники и отдых</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ КОНТАКТЫ ============ -->
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <h2 class="contacts__title">Рады вашим заказам!</h2>
+            <p class="contacts__text">
+                Делимся большой любовью и создаём мороженое для маленьких и больших радостей.
+                Будем рады вашему интересу к нашей продукции!
+            </p>
+
+            <div class="contacts__grid">
+                <div class="contacts__images">
+                    <img src="https://images.unsplash.com/photo-1576506295286-5cda18df43e7?w=400&q=80"
+                         alt="Счастливый ребёнок с мороженым" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1580915411954-282cb1b0d780?w=400&q=80"
+                         alt="Улыбающаяся девушка с мороженым" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?w=400&q=80"
+                         alt="Друзья с мороженым" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=400&q=80"
+                         alt="Мороженое в руках" loading="lazy">
+                </div>
+
+                <div class="contacts__info">
+                    <div class="contact-item">
+                        <span class="contact-item__icon" aria-hidden="true">👩</span>
+                        <div>
+                            <div class="contact-item__label">Контактное лицо</div>
+                            <div class="contact-item__value">Назарьева Виктория Юрьевна</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-item__icon" aria-hidden="true">📞</span>
+                        <div>
+                            <div class="contact-item__label">Телефон</div>
+                            <div class="contact-item__value">
+                                <a href="tel:+79889874572">+7 988 987-45-72</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-item__icon" aria-hidden="true">✉️</span>
+                        <div>
+                            <div class="contact-item__label">Электронная почта</div>
+                            <div class="contact-item__value">
+                                <a href="mailto:vikanazareva729@gmail.com">vikanazareva729@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="mailto:vikanazareva729@gmail.com?subject=Вопрос%20о%20продукции%20«Большая%20мама»"
+                       class="btn btn--light">
+                        Задать вопрос о продукции
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ФУТЕР ============ -->
+    <footer class="footer">
+        <p><strong>Большая мама</strong> — Большая любовь. Большое мороженое.</p>
+        <p style="margin-top: 8px;">© 2025. Сделано с любовью для маленьких и больших радостей.</p>
+    </footer>
+
+</body>
+</html>
