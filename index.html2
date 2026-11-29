@@ -674,7 +674,7 @@
     </style>
 </head>
 <body>
-    <h2>Обновлено через CI/CD!</h2>
+<h2>Обновлено через CI/CD!</h2>
     <!-- ============ ШАПКА ============ -->
     <header class="header">
         <div class="container header__inner">
