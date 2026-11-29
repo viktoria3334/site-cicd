@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Большая мама — Большое мороженое</title>
-    <h2>Обновлено через CI/CD!</h2>
     <style>
         /* ============ БАЗА ============ */
         * {
@@ -675,7 +674,7 @@
     </style>
 </head>
 <body>
-
+    <h2>Обновлено через CI/CD!</h2>
     <!-- ============ ШАПКА ============ -->
     <header class="header">
         <div class="container header__inner">
