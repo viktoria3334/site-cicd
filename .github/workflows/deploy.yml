@@ -1,3 +1,4 @@
+
 name: Deploy static site
 
 on:
@@ -15,9 +16,24 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install linters
+        run: npm install --no-save htmlhint stylelint postcss-html
+
+      - name: Check HTML
+        run: npx htmlhint index.html
+
+      - name: Check CSS
+        run: npx stylelint index.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
